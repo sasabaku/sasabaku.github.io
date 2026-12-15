@@ -303,14 +303,22 @@
     },
   };
 
-  var currentLang = "en";
+  var currentLang = "az";
 
-  function applyLanguage(lang) {
+  var PAGE_TITLES = {
+    az: "SASA Baku Restaurant — Yasamal, Bakı | Menyu, Rəylər və İş Saatları",
+    en: "SASA Baku Restaurant — Yasamal, Baku | Menu, Reviews & Hours",
+  };
+
+  function applyLanguage(lang, persist) {
     if (!TRANSLATIONS[lang]) {
       return;
     }
     currentLang = lang;
     document.documentElement.lang = lang;
+    if (PAGE_TITLES[lang]) {
+      document.title = PAGE_TITLES[lang];
+    }
 
     var dict = TRANSLATIONS[lang];
     var nodes = document.querySelectorAll("[data-i18n]");
@@ -327,10 +335,12 @@
       btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
     });
 
-    try {
-      window.localStorage.setItem("sasa-baku-lang", lang);
-    } catch (e) {
-      // Ignore storage errors in restricted environments
+    if (persist) {
+      try {
+        window.localStorage.setItem("sasa-baku-lang-v2", lang);
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
     }
 
     updateBakuStatus();
@@ -362,7 +372,7 @@
 
       // Open 10:00 to 23:00 daily
       var isOpen = hour >= 10 && hour < 23;
-      var dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+      var dict = TRANSLATIONS[currentLang] || TRANSLATIONS.az;
       statusText.textContent = isOpen ? dict.status_open : dict.status_closed;
       if (isOpen) {
         statusDot.classList.remove("status-dot--closed");
@@ -439,11 +449,11 @@
     var resetTimer = null;
 
     function showCopiedFeedback() {
-      var dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+      var dict = TRANSLATIONS[currentLang] || TRANSLATIONS.az;
       copyBtn.textContent = dict.copied_address;
       window.clearTimeout(resetTimer);
       resetTimer = window.setTimeout(function () {
-        var latestDict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+        var latestDict = TRANSLATIONS[currentLang] || TRANSLATIONS.az;
         copyBtn.textContent = latestDict.copy_address;
       }, 2000);
     }
@@ -536,9 +546,9 @@
   }
 
   function initLangSwitcher() {
-    var saved = "en";
+    var saved = "az";
     try {
-      var stored = window.localStorage.getItem("sasa-baku-lang");
+      var stored = window.localStorage.getItem("sasa-baku-lang-v2");
       if (stored && TRANSLATIONS[stored]) {
         saved = stored;
       }
@@ -546,12 +556,12 @@
       // Ignore storage access errors
     }
 
-    applyLanguage(saved);
+    applyLanguage(saved, false);
 
     document.querySelectorAll(".lang-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var lang = btn.getAttribute("data-lang");
-        applyLanguage(lang);
+        applyLanguage(lang, true);
       });
     });
   }
