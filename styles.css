@@ -912,7 +912,7 @@ button {
 
 .timeline-item {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
+  grid-template-columns: 8.5rem minmax(0, 1fr);
   gap: 0.35rem 1rem;
   padding-block: 0.7rem;
   border-bottom: 1px solid var(--rule);
