@@ -4,7 +4,7 @@ Static showcase webpage and Google Maps profile synthesis for **SASA Baku Restau
 
 ## Live Site
 
-- **GitHub Pages:** https://huseynovramilx.github.io/sasa-baku/
+- **GitHub Pages:** https://sasabaku.github.io/
 - **Google Maps:** [SASA Baku Restaurant](https://www.google.com/maps/place/SASA+Baku+Restaurant/@40.3858087,49.8134634,17z/data=!3m1!4b1!4m6!3m5!1s0x40307da123db518b:0x60d267caffa5460a!8m2!3d40.3858087!4d49.8134634!16s%2Fg%2F11zy0p5h3j?entry=ttu)
 - **TikTok:** [@sasabaku.restaurant_](https://www.tiktok.com/@sasabaku.restaurant_)
 
